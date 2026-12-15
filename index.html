@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purvottar Trails</title>
+<meta name="claude:search" content="A holiday and travel website for North East India covering all eight states: Assam, Meghalaya, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram and Tripura. Visitors search hotels, homestays and flights through partner booking sites, read destination guides, suggested itineraries, a month-by-month season chart and permit rules for Indian and foreign travellers, and send a trip enquiry. Illustrated with a hand-drawn hills, tea garden and river landscape in deep green and red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1813);--soft:light-dark(#eef4ef,#12241d);--card:light-dark(#ffffff,#152a22);
+--ink:light-dark(#14231c,#e4eee8);--muted:light-dark(#4d6157,#a9bdb2);--line:light-dark(#d6e2da,#24403a);
+--tea:#134a37;--tea2:light-dark(#134a37,#7fcba3);--red:#c8282b;--redt:light-dark(#b3201f,#ff8a80);--river:light-dark(#2a6a8a,#7cc0e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px}
+p{margin:0 0 .8em}a{color:var(--river)}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.lead{font-size:17px;color:var(--muted);max-width:68ch}
+.scroll{overflow-x:auto}
+/* nav */
+header{position:sticky;top:0;z-index:20;background:var(--tea);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font:700 21px Outfit,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand small{font:500 12px Inter,sans-serif;opacity:.75;display:block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;flex-wrap:nowrap;max-width:100%}
+nav a{flex:none;color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#ffffff22}
+nav a.cta{background:var(--red)}
+/* hero */
+.hero{position:relative;background:linear-gradient(#f9d9b8,#fbeedd 45%,#dfeee3);color:#14231c}
+:root[data-theme=dark] .hero{background:linear-gradient(#1d2a45,#2e3b55 45%,#18342a);color:#eef4ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#1d2a45,#2e3b55 45%,#18342a);color:#eef4ef}}
+.hero .art{display:block;width:100%;height:clamp(580px,52vw,660px)}
+.hero .over{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:start;max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.hero h1{color:inherit}
+.hero p.lead{color:inherit;opacity:.85}
+@media(max-width:900px){.hero{display:flex;flex-direction:column}.hero .over{display:contents}.hero .htxt{order:1;padding:24px max(5vw,16px) 0}.hero .art{order:2;height:clamp(220px,52vw,340px);margin-top:-30px}.hero .book{order:3;margin:-40px max(4vw,12px) 24px;position:relative}}
+/* booking widget */
+.book{background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 18px 50px #0b231a33;padding:18px;border:1px solid var(--line)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{flex:1 1 auto;min-height:44px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;padding:0 12px}
+.tabs button[aria-selected=true]{background:var(--tea);border-color:var(--tea);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:0;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--red);color:#fff}
+.btn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.green{background:var(--tea);color:#fff}
+.partners{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fine{font-size:13px;color:var(--muted);margin-top:10px}
+.field{margin-bottom:10px}
+.hidden{display:none}
+/* facts strip */
+.strip{background:var(--tea);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.strip b{display:block;font:700 clamp(26px,3vw,36px) Outfit,sans-serif;color:#ffd9c9}
+.strip span{font-size:15px;opacity:.9}
+@media(max-width:700px){.strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--tea);color:#fff;border-color:var(--tea)}
+/* state cards */
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.st svg{display:block;width:100%;height:130px}
+.st .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.st h3{font-size:24px;margin:0}
+.st .tag{color:var(--muted);margin:0}
+.st ul{margin:0;padding-left:18px}
+.st li{margin-bottom:6px}
+.st li b{color:var(--tea2)}
+.kv{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;font-size:14px;background:var(--soft);border-radius:12px;padding:12px}
+.kv dt{font-weight:600;color:var(--muted)}.kv dd{margin:0}
+.st .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+/* itineraries */
+.soft{background:var(--soft)}
+.its{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:20px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.it .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+.days{list-style:none;margin:0;padding:0;border-left:3px solid var(--red);margin-left:10px}
+.days li{position:relative;padding:0 0 12px 22px}
+.days li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--red)}
+.days b{display:block}
+/* seasons */
+.season{display:grid;grid-template-columns:9.5em repeat(12,minmax(0,1fr));gap:4px;align-items:center;min-width:640px}
+.season .h{font-size:13px;color:var(--muted);text-align:center;font-weight:600}
+.season .n{font-weight:600;font-size:15px}
+.season .c{height:30px;border-radius:6px}
+.c2{background:#1f8a5a}.c1{background:#e9b949}.c0{background:light-dark(#e3e8e5,#26352f)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:14px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+/* permits table */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Outfit,sans-serif;font-size:16px;background:var(--soft)}
+td:first-child{font-weight:600}
+.yes{color:var(--redt);font-weight:600}.no{color:var(--tea2);font-weight:600}
+.note{border-left:4px solid var(--red);background:var(--soft);padding:14px 16px;border-radius:0 12px 12px 0;margin-top:20px}
+/* getting there */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.air{list-style:none;margin:0;padding:0}
+.air li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.air code{font:700 16px Outfit,sans-serif;background:var(--tea);color:#fff;border-radius:8px;text-align:center;padding:6px 0;height:fit-content}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.tip h3{font-size:18px}
+/* enquiry */
+.enq{background:var(--tea);color:#fff}
+.enq .lead{color:#e3efe8}
+.enq form{background:var(--card);color:var(--ink);border-radius:18px;padding:20px}
+.out{white-space:pre-wrap;background:var(--soft);border-radius:12px;padding:14px;font-size:14px;margin-top:12px}
+footer{background:#0b231a;color:#cfe0d6;font-size:14px}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:800px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Purvottar Trails home">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#c8282b"/><path d="M4 25 L12 14 L17 20 L22 11 L30 25 Z" fill="#fff"/><path d="M4 25 Q17 21 30 25 L30 27 Q17 23 4 27Z" fill="#9fd4b8"/></svg>
+      <span>Purvottar Trails<small>North East India holidays</small></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#destinations">Destinations</a>
+      <a href="#itineraries">Itineraries</a>
+      <a href="#seasons">When to go</a>
+      <a href="#permits">Permits &amp; visas</a>
+      <a href="#getting-there">Getting there</a>
+      <a class="cta" href="#enquire">Plan my trip</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <svg class="art" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration of North East India: snow peaks of Kanchenjunga, misty blue hills, a monastery with prayer flags, the Brahmaputra river with a country boat and rows of tea bushes">
+    <defs>
+      <linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc0e0"/><stop offset="1" stop-color="#2a6a8a"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3c4"/><stop offset="1" stop-color="#b9d2d6"/></linearGradient>
+    </defs>
+    <circle cx="1180" cy="120" r="56" fill="#ffb978" opacity=".9"/>
+    <!-- snow range -->
+    <path d="M760 300 L900 150 L955 205 L1040 95 L1120 190 L1180 150 L1300 300Z" fill="#c9d8e3"/>
+    <path d="M1040 95 L1010 160 L1035 150 L1050 175 L1075 140 L1120 190 L1095 140Z M900 150 L880 200 L905 185 L930 195Z" fill="#fff"/>
+    <path d="M1040 95 L1120 190 L1180 150 L1300 300 L1060 300 Z" fill="#a9bfcf"/>
+    <text x="1040" y="80" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#3c5566">Kanchenjunga</text>
+    <!-- far hills -->
+    <path d="M0 330 Q140 250 300 300 T620 280 T950 300 T1280 270 T1600 300 L1600 600 L0 600Z" fill="url(#far)"/>
+    <path d="M0 330 Q140 250 300 300 T620 280 T950 300 T1280 270 T1600 300 L1600 320 Q1300 300 950 330 Q600 300 300 330 Q120 300 0 350Z" fill="#fff" opacity=".45"/>
+    <!-- mid hills -->
+    <path d="M0 380 Q180 300 380 360 T780 340 T1180 360 T1600 340 L1600 600 L0 600Z" fill="#5f9a86"/>
+    <path d="M380 360 Q580 320 780 340 L780 600 L520 600Z" fill="#4f8a76"/>
+    <!-- monastery on ridge -->
+    <g transform="translate(1290 300)">
+      <path d="M-70 52 L-90 18 L-30 -40" stroke="#5a4a3a" stroke-width="2" fill="none"/>
+      <g>
+        <rect x="-82" y="12" width="9" height="12" fill="#c8282b"/><rect x="-70" y="-4" width="9" height="12" fill="#f2c230"/><rect x="-58" y="-18" width="9" height="12" fill="#2a6a8a"/><rect x="-46" y="-30" width="9" height="12" fill="#fff"/><rect x="-36" y="-40" width="9" height="12" fill="#1f8a5a"/>
+      </g>
+      <rect x="-40" y="20" width="80" height="42" fill="#f4ede2"/>
+      <rect x="-40" y="20" width="80" height="8" fill="#b3201f"/>
+      <path d="M-52 22 L0 -6 L52 22Z" fill="#7a2a1e"/>
+      <rect x="-14" y="-18" width="28" height="16" fill="#f4ede2"/><path d="M-22 -16 L0 -32 L22 -16Z" fill="#7a2a1e"/>
+      <circle cx="0" cy="-36" r="4" fill="#f2c230"/>
+      <rect x="-8" y="40" width="16" height="22" fill="#5a2a1e"/>
+      <rect x="-32" y="34" width="10" height="10" fill="#2a6a8a"/><rect x="22" y="34" width="10" height="10" fill="#2a6a8a"/>
+      <text x="0" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#123528">Monastery</text>
+    </g>
+    <!-- mist -->
+    <path d="M0 420 Q400 390 800 420 T1600 410 L1600 440 Q1200 420 800 445 T0 445Z" fill="#fff" opacity=".55"/>
+    <!-- river -->
+    <path d="M0 470 Q300 440 600 470 T1100 455 Q1350 450 1600 480 L1600 520 Q1300 490 1080 500 Q800 515 560 505 Q260 490 0 515Z" fill="url(#riv)"/>
+    <path d="M120 478 Q300 462 480 480 M760 478 Q900 468 1040 474" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>
+    <g transform="translate(860 478)"><path d="M-46 0 Q0 16 46 0 L36 10 Q0 18 -36 10Z" fill="#5a3a22"/><path d="M-14 0 Q0 -14 14 0Z" fill="#c9a26b"/><path d="M20 -2 L34 -40" stroke="#3a2a1a" stroke-width="3"/></g>
+    <text x="300" y="540" font-family="Inter,sans-serif" font-size="17" font-weight="600" fill="#e9f5fb">Brahmaputra</text>
+    <!-- tea garden slope -->
+    <path d="M0 520 Q300 495 700 530 T1600 520 L1600 600 L0 600Z" fill="#2c7a4f"/>
+    <path d="M760 560 Q1100 520 1600 540 L1600 600 L700 600Z" fill="#256b45"/>
+    <g fill="#3f9a63">
+      <path d="M0 560 Q60 540 120 556 Q180 540 240 556 Q300 540 360 556 Q420 540 480 558 Q540 544 600 562 L600 575 L0 575Z"/>
+      <path d="M900 556 Q960 536 1020 552 Q1080 536 1140 552 Q1200 536 1260 552 Q1320 536 1380 552 Q1440 536 1500 552 Q1560 538 1600 548 L1600 566 L900 566Z"/>
+    </g>
+    <g fill="#57b277">
+      <path d="M0 586 Q70 566 140 584 Q210 566 280 584 Q350 566 420 584 Q490 566 560 586 Q630 570 700 590 L700 600 L0 600Z"/>
+      <path d="M820 588 Q890 568 960 586 Q1030 568 1100 586 Q1170 568 1240 586 Q1310 568 1380 586 Q1450 568 1520 586 Q1570 574 1600 580 L1600 600 L820 600Z"/>
+    </g>
+    <g transform="translate(1460 560)"><path d="M0 0 Q-6 -16 0 -24 Q6 -16 0 0" fill="#c8282b"/><circle cx="0" cy="-30" r="6" fill="#6b4226"/><path d="M-8 -12 Q0 -6 8 -12 L10 4 L-10 4Z" fill="#c8282b"/></g>
+    <text x="1380" y="598" text-anchor="end" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#e6f5ea">Tea gardens</text>
+  </svg>
+
+  <div class="over">
+    <div class="htxt">
+      <h1>Holidays in North East India</h1>
+      <p class="lead">Guides to all eight states, from Meghalaya’s living root bridges to Tawang’s monastery, with permit rules made clear for Indian and international travellers. Search hotels, homestays and flights right here.</p>
+    </div>
+
+    <div class="book" id="book">
+      <div class="tabs" role="tablist" aria-label="Booking type">
+        <button role="tab" id="t-hotels" aria-selected="true" data-p="p-hotels">Hotels</button>
+        <button role="tab" id="t-stays" aria-selected="false" data-p="p-stays">Homestays</button>
+        <button role="tab" id="t-flights" aria-selected="false" data-p="p-flights">Flights</button>
+      </div>
+
+      <form id="p-hotels" class="pane" novalidate>
+        <div class="field"><label for="h-dest">Where to</label><select id="h-dest"></select></div>
+        <div class="grid2 field">
+          <div><label for="h-in">Check-in</label><input type="date" id="h-in"></div>
+          <div><label for="h-out">Check-out</label><input type="date" id="h-out"></div>
+        </div>
+        <div class="grid2 field">
+          <div><label for="h-ad">Adults</label><select id="h-ad"></select></div>
+          <div><label for="h-rm">Rooms</label><select id="h-rm"></select></div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Show hotels</button>
+        <div class="partners" id="h-links" aria-live="polite"></div>
+      </form>
+
+      <form id="p-stays" class="pane hidden" novalidate>
+        <div class="field"><label for="s-dest">Where to</label><select id="s-dest"></select></div>
+        <div class="grid2 field">
+          <div><label for="s-in">Check-in</label><input type="date" id="s-in"></div>
+          <div><label for="s-out">Check-out</label><input type="date" id="s-out"></div>
+        </div>
+        <div class="field"><label for="s-ad">Guests</label><select id="s-ad"></select></div>
+        <button class="btn" type="submit" style="width:100%">Show homestays</button>
+        <div class="partners" id="s-links" aria-live="polite"></div>
+      </form>
+
+      <form id="p-flights" class="pane hidden" novalidate>
+        <div class="grid2 field">
+          <div><label for="f-from">From</label><select id="f-from"></select></div>
+          <div><label for="f-to">To</label><select id="f-to"></select></div>
+        </div>
+        <div class="grid2 field">
+          <div><label for="f-dep">Depart</label><input type="date" id="f-dep"></div>
+          <div><label for="f-ret">Return (optional)</label><input type="date" id="f-ret"></div>
+        </div>
+        <div class="grid2 field">
+          <div><label for="f-ad">Adults</label><select id="f-ad"></select></div>
+          <div><label for="f-cab">Cabin</label><select id="f-cab"><option value="economy">Economy</option><option value="premiumeconomy">Premium economy</option><option value="business">Business</option></select></div>
+        </div>
+        <button class="btn" type="submit" style="width:100%">Show flights</button>
+        <div class="partners" id="f-links" aria-live="polite"></div>
+      </form>
+      <p class="fine" id="book-msg">You book and pay on the partner’s site, which shows prices in your currency.</p>
+    </div>
+  </div>
+</section>
+
+<section class="strip band">
+  <div class="wrap">
+    <div><b>8 states</b><span>Assam, Meghalaya, Sikkim, Arunachal, Nagaland, Manipur, Mizoram, Tripura</span></div>
+    <div><b>Oct to Apr</b><span>Best season for most of the region; monsoon runs about June to September</span></div>
+    <div><b>GAU</b><span>Guwahati airport is the main gateway; Bagdogra (IXB) for Sikkim</span></div>
+    <div><b>4 states</b><span>need an Inner Line Permit for Indian visitors: Arunachal, Nagaland, Manipur, Mizoram</span></div>
+  </div>
+</section>
+
+<section class="band" id="destinations">
+  <div class="wrap">
+    <h2>Eight states, each its own holiday</h2>
+    <p class="lead">Pick a state to see its best places, when to go, how to get there and what permit you need.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter states"></div>
+    <div class="states" id="states"></div>
+  </div>
+</section>
+
+<section class="band soft" id="itineraries">
+  <div class="wrap">
+    <h2>Ready-made routes</h2>
+    <p class="lead">Day-by-day plans that keep drive times sensible. Mountain roads are slow, so we never pack more than one big transfer into a day. Ask us to adjust any of them.</p>
+    <div class="its" id="its"></div>
+  </div>
+</section>
+
+<section class="band" id="seasons">
+  <div class="wrap">
+    <h2>The best months, state by state</h2>
+    <p class="lead">October to April is dry and clear across most of the region. The monsoon brings landslides to Sikkim and Arunachal, and Kaziranga closes for its own safety season, though Meghalaya’s waterfalls are at their loudest then.</p>
+    <div class="scroll"><div class="season" id="season"></div></div>
+    <div class="legend"><span><i class="c2"></i>Best</span><span><i class="c1"></i>Good, with some trade-offs</span><span><i class="c0"></i>Not recommended</span></div>
+    <h3 style="margin-top:32px">Festivals worth planning around</h3>
+    <div class="tips" id="fests"></div>
+  </div>
+</section>
+
+<section class="band soft" id="permits">
+  <div class="wrap">
+    <h2>Permits and visas, made clear</h2>
+    <p class="lead">Parts of the North East are protected border areas. Indian citizens need an Inner Line Permit (ILP) for four states, and foreign nationals need a Protected or Restricted Area Permit (PAP or RAP) for five, on top of an Indian visa.</p>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>State</th><th>Indian citizens</th><th>Foreign nationals</th></tr></thead>
+        <tbody id="permit-rows"></tbody>
+      </table>
+    </div>
+    <div class="note">
+      <p><b>For international visitors.</b> Get an Indian visa first; most nationalities can use the official e-Visa at <a href="https://indianvisaonline.gov.in/evisa/" rel="noopener" target="_blank">indianvisaonline.gov.in</a>. Protected and Restricted Area Permits are applied for online on the <a href="https://indianfrro.gov.in/eservices/home.jsp" rel="noopener" target="_blank">e-FRRO portal</a>, generally after you arrive in India. Sikkim stopped issuing paper permits in January 2026, so apply online before you reach the state border. Citizens of a few countries need prior clearance from India’s Ministry of Home Affairs.</p>
+      <p style="margin:0"><b>Rules change often.</b> We last checked these on 15 December 2026. Always confirm on the official portal before you travel; entering a protected area without a permit carries heavy fines.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="getting-there">
+  <div class="wrap two">
+    <div>
+      <h2>Getting there</h2>
+      <p class="lead">Fly into the nearest airport, then continue by road. Every airport below has flights from Kolkata or Delhi; Guwahati has the most connections.</p>
+      <ul class="air" id="air"></ul>
+    </div>
+    <div>
+      <h2>By train</h2>
+      <ul class="air" id="rail"></ul>
+      <p class="fine">Book Indian Railways tickets on IRCTC. Sleeper and AC trains from Delhi and Kolkata reach Guwahati in about 1 to 2 days.</p>
+      <h2 style="margin-top:28px">Good to know</h2>
+      <div class="tips" id="tips"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band enq" id="enquire">
+  <div class="wrap two">
+    <div>
+      <h2>Tell us about your trip</h2>
+      <p class="lead">Want a private driver, a family tour or the Hornbill Festival with permits sorted? Send your dates and interests and we’ll put together a plan and a price.</p>
+      <ul style="padding-left:18px;color:#e3efe8">
+        <li>Tailor-made routes across one or several states</li>
+        <li>Help with ILP and foreigner permits</li>
+        <li>Hotels, homestays, tea estate bungalows and drivers</li>
+        <li>Guests from India, the Gulf, Europe and beyond</li>
+      </ul>
+    </div>
+    <form id="enq" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="e-name">Your name</label><input id="e-name" autocomplete="name" required></div>
+        <div class="field"><label for="e-mail">Email</label><input id="e-mail" type="email" autocomplete="email" required></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="e-phone">Phone or WhatsApp</label><input id="e-phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="e-country">You are travelling from</label><select id="e-country"></select></div>
+      </div>
+      <div class="grid3">
+        <div class="field"><label for="e-start">Start date</label><input id="e-start" type="date"></div>
+        <div class="field"><label for="e-days">Days</label><input id="e-days" type="number" min="2" max="30" value="7"></div>
+        <div class="field"><label for="e-pax">Travellers</label><input id="e-pax" type="number" min="1" max="40" value="2"></div>
+      </div>
+      <div class="field"><label for="e-states">States you’re interested in</label><select id="e-states" multiple size="4"></select></div>
+      <div class="grid2">
+        <div class="field"><label for="e-style">Stay style</label><select id="e-style"><option>Comfort hotels</option><option>Luxury and heritage</option><option>Homestays and local life</option><option>Budget</option></select></div>
+        <div class="field"><label for="e-budget">Budget per person (₹)</label><select id="e-budget"><option>Under ₹30,000</option><option>₹30,000 to ₹60,000</option><option>₹60,000 to ₹1,00,000</option><option>Above ₹1,00,000</option></select></div>
+      </div>
+      <div class="field"><label for="e-msg">Anything else?</label><textarea id="e-msg" placeholder="Wildlife, trekking, festivals, food, travelling with kids or elderly parents…"></textarea></div>
+      <button class="btn" type="submit">Prepare my enquiry</button>
+      <div id="e-result" class="hidden">
+        <div class="out" id="e-text"></div>
+        <div class="partners">
+          <a class="btn green" id="e-wa" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <button class="btn alt" type="button" id="e-copy">Copy enquiry</button>
+        </div>
+        <p class="fine" id="e-note"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p style="font:700 20px Outfit,sans-serif;color:#fff;margin-bottom:6px">Purvottar Trails</p>
+      <p>Holidays across Assam, Meghalaya, Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram and Tripura.</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">How booking works</b></p>
+      <p>Hotel, homestay and flight searches open on our partners’ sites, where you book and pay directly. We may earn a small commission at no cost to you.</p>
+    </div>
+    <div>
+      <p><b style="color:#fff">Travel safely</b></p>
+      <p>Check your government’s travel advice and the official permit portals before you go. Permit and season details last checked 15 December 2026.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== Settings: put your partner IDs here once you have them ===== */
+const CONFIG={
+  bookingAid:"",        // Booking.com affiliate id (aid)
+  skyscannerAssoc:"",   // Skyscanner associate id
+  whatsapp:"",          // your WhatsApp number with country code, digits only, e.g. 971500000000
+  email:""              // your enquiry email address
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const enc=encodeURIComponent;
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+
+const STATES=[
+ {id:"assam",name:"Assam",cap:"Guwahati",tag:"Rhinos, river islands and endless tea gardens along the Brahmaputra.",c:["#2c7a4f","#e7c36a"],
+  places:[["Kaziranga National Park","UNESCO site and home to most of the world’s one-horned rhinos; jeep safaris from October to about April."],["Majuli","Huge river island with Vaishnavite satras, mask-making and mishing stilt villages."],["Guwahati","Kamakhya Temple on Nilachal Hill and sunset cruises on the Brahmaputra."],["Manas National Park","UNESCO tiger reserve on the Bhutan border, with golden langurs."],["Charaideo Moidams","Ahom royal burial mounds, a UNESCO World Heritage Site since 2024."],["Jorhat and Dibrugarh tea estates","Stay in a colonial tea bungalow and walk the plucking rows."]],
+  best:[2,2,2,2,1,0,0,0,0,1,2,2],fly:"Guwahati (GAU), Jorhat (JRH), Dibrugarh (DIB), Tezpur (TEZ)",ilp:false,dest:"Kaziranga"},
+ {id:"meghalaya",name:"Meghalaya",cap:"Shillong",tag:"The abode of clouds: waterfalls, caves, crystal rivers and living root bridges.",c:["#2a6a8a","#9fd4b8"],
+  places:[["Shillong","Hill capital with Ward’s Lake, cafés, live music and the Laitlum canyons nearby."],["Sohra (Cherrapunji)","Nohkalikai Falls, Seven Sisters Falls and Mawsmai Cave."],["Nongriat double-decker root bridge","Bridges grown from rubber-fig roots, reached by roughly 3,500 steps down."],["Dawki and Shnongpdeng","Boat rides on the glass-clear Umngot River near the Bangladesh border."],["Mawlynnong","Tidy Khasi village with a bamboo sky-view tower."],["Mawphlang Sacred Forest","Ancient grove protected by Khasi tradition, with local guides."]],
+  best:[2,2,2,2,1,1,1,1,1,2,2,2],fly:"Guwahati (GAU), then about 3 hours by road; Shillong (SHL) has limited flights",ilp:false,dest:"Shillong"},
+ {id:"sikkim",name:"Sikkim",cap:"Gangtok",tag:"Himalayan monasteries, high lakes and close-up views of Kanchenjunga.",c:["#3c5566","#f2c230"],
+  places:[["Gangtok","MG Marg promenade, Rumtek and Enchey monasteries, cable car views."],["Tsomgo Lake and Nathula Pass","Glacial lake at about 3,750 m; Nathula on the China border is open to Indian citizens only. Permits through registered operators."],["Lachung and Yumthang Valley","North Sikkim valley of rhododendrons in April and May, snow in winter."],["Gurudongmar Lake","Sacred high-altitude lake near Lachen at about 5,400 m; permit needed."],["Pelling","Kanchenjunga sunrise, Pemayangtse Monastery and the Rabdentse ruins."],["Ravangla and Namchi","Buddha Park and the Char Dham pilgrimage complex in South Sikkim."]],
+  best:[1,1,2,2,2,0,0,0,1,2,2,2],fly:"Bagdogra (IXB), then about 4 to 5 hours to Gangtok; Pakyong (PYG) flights have run on and off, so check",ilp:false,dest:"Gangtok"},
+ {id:"arunachal",name:"Arunachal Pradesh",cap:"Itanagar",tag:"India’s land of the rising sun: Tawang, Ziro and wild river valleys.",c:["#7a2a1e","#f2c230"],
+  places:[["Tawang","Tawang Monastery, the largest in India, and snow-capped lakes around town."],["Sela Pass","Pass at about 4,170 m with a frozen lake; the Sela Tunnel now keeps the road open in winter."],["Dirang","Valley stop with hot springs, apple orchards and a yak research farm."],["Ziro Valley","Rice terraces of the Apatani people; Ziro Festival of Music each September."],["Bomdila","Monasteries and Himalayan views on the road to Tawang."],["Mechuka and Namdapha","Remote valley near the border and a vast rainforest national park for adventurous travellers."]],
+  best:[1,1,2,2,1,0,0,0,1,2,2,1],fly:"Tezpur (TEZ) or Guwahati (GAU) for Tawang; Itanagar Hollongi (HGI) for Ziro",ilp:true,dest:"Tawang"},
+ {id:"nagaland",name:"Nagaland",cap:"Kohima",tag:"Naga tribal heritage, the Hornbill Festival and the Dzukou Valley trek.",c:["#b3201f","#14231c"],
+  places:[["Kohima","WWII War Cemetery and lively local markets."],["Kisama Heritage Village","Home of the Hornbill Festival, 1 to 10 December every year."],["Khonoma","India’s first ‘green village’, with terraced fields and Angami heritage."],["Dzukou Valley","Rolling bamboo-grass valley on the Nagaland–Manipur border; lilies in summer."],["Mon and Longwa","Konyak villages, with Longwa’s chief’s house straddling the Myanmar border."],["Mokokchung","Ao Naga cultural centre with hilltop villages."]],
+  best:[1,1,2,2,2,0,0,0,1,2,2,2],fly:"Dimapur (DMU), then about 3 hours by road to Kohima",ilp:true,dest:"Kohima"},
+ {id:"manipur",name:"Manipur",cap:"Imphal",tag:"Floating islands of Loktak Lake, classical dance and history.",c:["#2a6a8a","#c8282b"],
+  places:[["Loktak Lake","Freshwater lake dotted with floating ‘phumdi’ islands."],["Keibul Lamjao National Park","The world’s only floating national park, home to the sangai deer."],["Imphal","Kangla Fort and Ima Keithel, a market run entirely by women."],["Moirang","INA Memorial where the Indian National Army first raised the flag."],["Ukhrul","Hill town known for the Shirui lily, which blooms around May."]],
+  best:[2,2,2,2,1,0,0,0,1,2,2,2],fly:"Imphal (IMF)",ilp:true,dest:"Imphal",advice:"Check current travel advisories and local guidance before planning a trip."},
+ {id:"mizoram",name:"Mizoram",cap:"Aizawl",tag:"Ridge-top towns, blue mountains and the warm Mizo welcome.",c:["#1f5f7a","#9fd4b8"],
+  places:[["Aizawl","Ridge capital with Bara Bazar, Solomon’s Temple and city views."],["Reiek","Hill with a heritage village and wide views, close to Aizawl."],["Vantawng Falls","One of the highest waterfalls in the state, near Thenzawl."],["Phawngpui (Blue Mountain)","The state’s highest peak and a national park for trekkers."],["Champhai","Vineyards and rice fields with views towards Myanmar."],["Tam Dil","Peaceful lake with boating and a fish farm."]],
+  best:[2,2,2,1,1,0,0,0,1,2,2,2],fly:"Aizawl Lengpui (AJL); Sairang station near Aizawl has had trains since September 2025",ilp:true,dest:"Aizawl"},
+ {id:"tripura",name:"Tripura",cap:"Agartala",tag:"Royal palaces, ancient rock carvings and quiet hill country.",c:["#7a2a1e","#e7c36a"],
+  places:[["Agartala","The white Ujjayanta Palace, now the state museum."],["Neermahal","Water palace rising out of Rudrasagar Lake."],["Unakoti","Giant rock-cut carvings of Shiva and other deities in the forest."],["Tripura Sundari Temple","One of the 51 Shakti Peeths, at Udaipur."],["Jampui Hills","Orange orchards and sunrise views; orange festival in November."],["Sepahijala Wildlife Sanctuary","Clouded leopards and spectacled monkeys close to Agartala."]],
+  best:[2,2,2,1,0,0,0,0,1,2,2,2],fly:"Agartala (IXA)",ilp:false,dest:"Agartala"}
+];
+
+const PERMITS={
+ assam:["No permit needed.","No special permit needed; an Indian visa is enough."],
+ meghalaya:["No permit needed.","No special permit needed; an Indian visa is enough."],
+ tripura:["No permit needed.","No special permit needed; an Indian visa is enough."],
+ sikkim:["No permit for most of the state. Tsomgo Lake, Nathula and North Sikkim (Lachung, Lachen, Gurudongmar) need permits, arranged through a registered tour operator.","Restricted Area Permit required, applied for online only since January 2026. Nathula is closed to foreign nationals."],
+ arunachal:["Inner Line Permit required. Apply online through the state’s e-ILP portal (<a href='https://arunpol.nic.in/ilp.html' target='_blank' rel='noopener'>details</a>).","Protected Area Permit required, usually arranged through a registered tour operator."],
+ nagaland:["Inner Line Permit required, including Dimapur. Apply at <a href='https://ilp.nagaland.gov.in' target='_blank' rel='noopener'>ilp.nagaland.gov.in</a>.","Protected Area Permit required again since 17 December 2024. In 2025 it was waived for the Hornbill Festival window; check whether that applies this year."],
+ manipur:["Inner Line Permit required. Apply at <a href='https://manipurilponline.mn.gov.in/' target='_blank' rel='noopener'>manipurilponline.mn.gov.in</a>.","Protected Area Permit required again since 17 December 2024."],
+ mizoram:["Inner Line Permit required. Apply online through the <a href='https://services.india.gov.in/service/detail/inner-line-pass-mizoram-1' target='_blank' rel='noopener'>Mizoram Inner Line Pass service</a>.","Protected Area Permit required again since 17 December 2024. Reported fee ₹4,000; allow about a week for approval."]
+};
+
+const ITS=[
+ {t:"Meghalaya highlights",d:"6 days · Guwahati to Guwahati",best:"October to May",days:[["Day 1","Guwahati to Shillong, stopping at Umiam Lake"],["Day 2","Shillong: Laitlum canyons, Ward’s Lake, evening cafés"],["Day 3","Sohra: Nohkalikai Falls, Mawsmai Cave, Seven Sisters Falls"],["Day 4","Trek down to the Nongriat double-decker root bridge"],["Day 5","Mawlynnong village and boating at Dawki"],["Day 6","Drive back to Guwahati for your flight"]]},
+ {t:"Assam: rhinos, tea and Majuli",d:"6 days · Guwahati to Jorhat",best:"November to April",days:[["Day 1","Guwahati: Kamakhya Temple and a Brahmaputra sunset cruise"],["Day 2","Drive to Kaziranga, afternoon jeep safari in the central range"],["Day 3","Morning safari, then a tea estate walk"],["Day 4","Ferry from Nimati Ghat to Majuli, visit the satras"],["Day 5","Sivasagar’s Ahom monuments and the Charaideo Moidams"],["Day 6","Fly home from Jorhat or Dibrugarh"]]},
+ {t:"Sikkim classic",d:"7 days · Bagdogra to Bagdogra",best:"March to May, October to December",days:[["Day 1","Bagdogra to Gangtok, evening on MG Marg"],["Day 2","Tsomgo Lake and Baba Mandir; Nathula for Indian citizens"],["Day 3","Drive to Lachung in North Sikkim"],["Day 4","Yumthang Valley, then back to Gangtok"],["Day 5","Rumtek Monastery, transfer to Pelling"],["Day 6","Pelling: Kanchenjunga sunrise, Pemayangtse, Skywalk"],["Day 7","Drive to Bagdogra for your flight"]]},
+ {t:"Arunachal: the road to Tawang",d:"8 days · Guwahati or Tezpur",best:"October to April",days:[["Day 1","Guwahati or Tezpur to Bhalukpong on the Kameng River"],["Day 2","Drive to Dirang, hot springs in the evening"],["Day 3","Over Sela Pass to Tawang"],["Day 4","Tawang Monastery and the War Memorial"],["Day 5","Lakes around Tawang (local permits on the day)"],["Day 6","Back down to Bomdila"],["Day 7","Bomdila to Tezpur"],["Day 8","Fly from Tezpur or Guwahati"]]},
+ {t:"Nagaland for the Hornbill Festival",d:"5 days · Dimapur to Dimapur · 1 to 10 December",best:"Early December",days:[["Day 1","Dimapur to Kohima, War Cemetery at dusk"],["Day 2","Hornbill Festival at Kisama: dances, games and food"],["Day 3","Khonoma green village walk, evening at the festival"],["Day 4","Day hike towards Dzukou Valley or a second festival day"],["Day 5","Back to Dimapur for your flight"]]}
+];
+
+const FESTS=[["Hornbill Festival","Nagaland, 1 to 10 December, at Kisama near Kohima"],["Rongali Bihu","Assam, mid-April, the Assamese New Year"],["Ziro Festival of Music","Arunachal Pradesh, late September, in the Ziro Valley"],["Sangai Festival","Manipur, late November, around Imphal"],["Chapchar Kut","Mizoram, March, the spring festival"],["Losar","Sikkim and Tawang, around February, Tibetan New Year"]];
+
+const AIR=[["GAU","Guwahati","Main hub for Assam and Meghalaya, with the most flights in the region"],["IXB","Bagdogra (West Bengal)","Gateway to Sikkim; about 4 to 5 hours by road to Gangtok"],["DIB","Dibrugarh","Upper Assam tea country, and the east of Arunachal"],["JRH","Jorhat","For Majuli and eastern Kaziranga"],["TEZ","Tezpur","Shortest start for the Tawang road"],["HGI","Itanagar Hollongi","Arunachal’s capital and the Ziro Valley"],["DMU","Dimapur","For Kohima and Nagaland"],["IMF","Imphal","Manipur"],["AJL","Aizawl Lengpui","Mizoram"],["IXA","Agartala","Tripura"],["SHL","Shillong","Few flights; most travellers fly into Guwahati"]];
+const RAIL=[["GHY","Guwahati","Main station, with trains from Delhi, Kolkata, Mumbai and the south"],["NJP","New Jalpaiguri","Railhead for Sikkim, about 4 to 5 hours by road to Gangtok"],["DMV","Dimapur","Nagaland’s railhead"],["SAIR","Sairang","Mizoram’s first rail link near Aizawl, open since September 2025"],["AGTL","Agartala","Tripura, connected to Guwahati and beyond"]];
+const TIPS=[["Money","Prices are in Indian rupees (₹). Cards and UPI work in towns; carry cash for villages and permits."],["Road times","Hill roads are slow. Plan on about 30 km an hour, and add a buffer day in the monsoon."],["Phone and internet","Coverage drops in remote valleys. Download offline maps before long drives."],["Respect local ways","Ask before photographing people, dress modestly at monasteries and temples, and follow village rules."],["Altitude","Places like Gurudongmar, Sela and Tsomgo are high. Climb slowly and drink water."]];
+
+const DESTS=["Guwahati","Kaziranga","Majuli","Jorhat","Dibrugarh","Shillong","Sohra (Cherrapunji)","Dawki","Gangtok","Pelling","Lachung","Darjeeling","Tawang","Dirang","Ziro","Itanagar","Kohima","Dimapur","Imphal","Aizawl","Agartala"];
+const FROM=[["DEL","Delhi"],["BOM","Mumbai"],["BLR","Bengaluru"],["CCU","Kolkata"],["MAA","Chennai"],["HYD","Hyderabad"],["DXB","Dubai"],["SHJ","Sharjah"],["AUH","Abu Dhabi"],["DOH","Doha"],["SIN","Singapore"],["BKK","Bangkok"],["LHR","London Heathrow"],["FRA","Frankfurt"],["JFK","New York"],["SYD","Sydney"]];
+const TO=AIR.map(a=>[a[0],a[1]]);
+const COUNTRIES=["India","United Arab Emirates","Saudi Arabia","Qatar","Oman","United Kingdom","Germany","France","United States","Canada","Australia","Singapore","Japan","Other"];
+
+const opts=(sel,list,v)=>{sel.innerHTML=list.map(x=>Array.isArray(x)?`<option value="${esc(x[0])}">${esc(x[1])} (${esc(x[0])})</option>`:`<option>${esc(x)}</option>`).join('');if(v!=null)sel.value=v};
+const nums=(sel,a,b,v)=>{let s='';for(let i=a;i<=b;i++)s+=`<option>${i}</option>`;sel.innerHTML=s;sel.value=String(v)};
+
+/* hill art per state */
+function hills(c,seed){
+  let r=seed;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+  const ridge=(y0,amp)=>{let d=`M0 ${y0}`;for(let x=0;x<=400;x+=50){d+=` Q${x+25} ${y0-amp*rnd()-10} ${x+50} ${y0-amp*rnd()*0.5}`}return d+' L400 130 L0 130Z'};
+  return `<svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true"><rect width="400" height="130" fill="${c[0]}"/><circle cx="${300+rnd()*60}" cy="34" r="16" fill="${c[1]}"/><path d="${ridge(80,40)}" fill="#ffffff" opacity=".22"/><path d="${ridge(100,30)}" fill="#000000" opacity=".18"/><path d="${ridge(118,18)}" fill="#000000" opacity=".25"/></svg>`;
+}
+
+/* destinations */
+const chips=$('#chips'),statesEl=$('#states');
+chips.innerHTML=`<button aria-pressed="true" data-s="all">All states</button>`+STATES.map(s=>`<button aria-pressed="false" data-s="${s.id}">${esc(s.name)}</button>`).join('');
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const bestText=b=>{const out=[];let i=0;while(i<12){if(b[i]===2){let j=i;while(j+1<12&&b[j+1]===2)j++;out.push(i===j?MONTHS[i]:`${MONTHS[i]} to ${MONTHS[j]}`);i=j+1}else i++}return out.join(', ')};
+function renderStates(f){
+  statesEl.innerHTML=STATES.filter(s=>f==='all'||s.id===f).map((s,i)=>`<article class="st" id="state-${s.id}">
+    ${hills(s.c,i*37+11)}
+    <div class="body">
+      <h3>${esc(s.name)}</h3>
+      <p class="tag">${esc(s.tag)}</p>
+      <ul>${s.places.map(p=>`<li><b>${esc(p[0])}.</b> ${esc(p[1])}</li>`).join('')}</ul>
+      <dl class="kv"><dt>Capital</dt><dd>${esc(s.cap)}</dd><dt>Best months</dt><dd>${esc(bestText(s.best))}</dd><dt>Fly into</dt><dd>${esc(s.fly)}</dd><dt>Permit</dt><dd>${s.ilp?'Inner Line Permit for Indian visitors':'None for Indian visitors'}${['arunachal','nagaland','manipur','mizoram','sikkim'].includes(s.id)?'; PAP or RAP for foreigners':''}</dd></dl>
+      ${s.advice?`<p class="fine" style="margin:0">${esc(s.advice)}</p>`:''}
+      <div class="actions"><button class="btn" type="button" data-hotel="${esc(s.dest)}">Hotels in ${esc(s.dest)}</button><a class="btn alt" href="#enquire" data-enq="${s.id}">Plan a trip here</a></div>
+    </div></article>`).join('');
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderStates(b.dataset.s)});
+renderStates('all');
+
+/* itineraries */
+$('#its').innerHTML=ITS.map(it=>`<article class="it"><h3>${esc(it.t)}</h3><div class="meta">${esc(it.d)} · best ${esc(it.best)}</div><ol class="days">${it.days.map(d=>`<li><b>${esc(d[0])}</b>${esc(d[1])}</li>`).join('')}</ol></article>`).join('');
+
+/* seasons */
+$('#season').innerHTML=`<div></div>`+MONTHS.map(m=>`<div class="h">${m}</div>`).join('')+STATES.map(s=>`<div class="n">${esc(s.name)}</div>`+s.best.map((v,i)=>`<div class="c c${v}" title="${esc(s.name)}, ${MONTHS[i]}: ${['not recommended','good','best'][v]}"></div>`).join('')).join('');
+$('#fests').innerHTML=FESTS.map(f=>`<div class="tip"><h3>${esc(f[0])}</h3><p style="margin:0">${esc(f[1])}</p></div>`).join('');
+
+/* permits (fixed text written in this page) */
+$('#permit-rows').innerHTML=STATES.map(s=>{const p=PERMITS[s.id];return `<tr><td>${esc(s.name)}</td><td class="${s.ilp?'':''}">${p[0]}</td><td>${p[1]}</td></tr>`}).join('');
+
+/* getting there */
+const li=a=>`<li><code>${esc(a[0])}</code><div><b>${esc(a[1])}</b><br><span style="color:var(--muted)">${esc(a[2])}</span></div></li>`;
+$('#air').innerHTML=AIR.map(li).join('');$('#rail').innerHTML=RAIL.map(li).join('');
+$('#tips').innerHTML=TIPS.map(t=>`<div class="tip"><h3>${esc(t[0])}</h3><p style="margin:0">${esc(t[1])}</p></div>`).join('');
+
+/* booking widget */
+const today=new Date();const d1=addDays(today,21),d2=addDays(today,25);
+opts($('#h-dest'),DESTS,'Shillong');opts($('#s-dest'),DESTS,'Sohra (Cherrapunji)');
+nums($('#h-ad'),1,10,2);nums($('#h-rm'),1,5,1);nums($('#s-ad'),1,10,2);nums($('#f-ad'),1,9,2);
+opts($('#f-from'),FROM,'DEL');opts($('#f-to'),TO,'GAU');
+for(const id of ['h-in','s-in'])$('#'+id).value=ymd(d1);
+for(const id of ['h-out','s-out'])$('#'+id).value=ymd(d2);
+$('#f-dep').value=ymd(d1);$('#f-ret').value=ymd(addDays(today,28));
+for(const id of ['h-in','h-out','s-in','s-out','f-dep','f-ret'])$('#'+id).min=ymd(today);
+
+const tabs=[...document.querySelectorAll('.tabs button')];
+function showTab(b){tabs.forEach(t=>{const on=t===b;t.setAttribute('aria-selected',on);$('#'+t.dataset.p).classList.toggle('hidden',!on)})}
+tabs.forEach(t=>t.addEventListener('click',()=>showTab(t)));
+
+const place=d=>d.replace(/ \(.*\)/,'')+', India';
+const link=(href,label,main)=>`<a class="btn ${main?'green':'alt'}" href="${esc(href)}" target="_blank" rel="noopener sponsored">${esc(label)}</a>`;
+function checkDates(a,b,msgEl){if(!a||!b){msgEl.textContent='Please choose both dates.';return false}if(parse(b)<=parse(a)){msgEl.textContent='Check-out must be after check-in.';return false}return true}
+const msg=$('#book-msg');const msgDefault=msg.textContent;
+
+$('#p-hotels').addEventListener('submit',e=>{e.preventDefault();const d=$('#h-dest').value,ci=$('#h-in').value,co=$('#h-out').value,a=$('#h-ad').value,r=$('#h-rm').value;
+  if(!checkDates(ci,co,msg))return;msg.textContent=msgDefault;
+  const bk=`https://www.booking.com/searchresults.html?ss=${enc(place(d))}&checkin=${ci}&checkout=${co}&group_adults=${a}&no_rooms=${r}&group_children=0`+(CONFIG.bookingAid?`&aid=${enc(CONFIG.bookingAid)}`:'');
+  const gh=`https://www.google.com/travel/search?q=${enc('hotels in '+place(d))}`;
+  $('#h-links').innerHTML=link(bk,'Open on Booking.com',1)+link(gh,'Compare on Google Hotels');
+});
+$('#p-stays').addEventListener('submit',e=>{e.preventDefault();const d=$('#s-dest').value,ci=$('#s-in').value,co=$('#s-out').value,a=$('#s-ad').value;
+  if(!checkDates(ci,co,msg))return;msg.textContent=msgDefault;
+  const ab=`https://www.airbnb.com/s/${enc(place(d))}/homes?checkin=${ci}&checkout=${co}&adults=${a}`;
+  const bk=`https://www.booking.com/searchresults.html?ss=${enc(place(d))}&checkin=${ci}&checkout=${co}&group_adults=${a}&no_rooms=1`+(CONFIG.bookingAid?`&aid=${enc(CONFIG.bookingAid)}`:'');
+  $('#s-links').innerHTML=link(ab,'Open on Airbnb',1)+link(bk,'Also on Booking.com');
+});
+$('#p-flights').addEventListener('submit',e=>{e.preventDefault();const f=$('#f-from').value,t=$('#f-to').value,dep=$('#f-dep').value,ret=$('#f-ret').value,a=$('#f-ad').value,cab=$('#f-cab').value;
+  if(!dep){msg.textContent='Please choose a departure date.';return}
+  if(ret&&parse(ret)<parse(dep)){msg.textContent='The return date is before departure.';return}
+  if(f===t){msg.textContent='Pick different airports for from and to.';return}
+  msg.textContent=msgDefault;
+  const yy=s=>s.slice(2).replace(/-/g,'');const dm=s=>s.split('-').reverse().join('/');
+  const sk=`https://www.skyscanner.net/transport/flights/${f.toLowerCase()}/${t.toLowerCase()}/${yy(dep)}/${ret?yy(ret)+'/':''}?adultsv2=${a}&cabinclass=${cab}`+(CONFIG.skyscannerAssoc?`&associateid=${enc(CONFIG.skyscannerAssoc)}`:'');
+  const gf=`https://www.google.com/travel/flights?q=${enc(`Flights from ${f} to ${t} on ${dep}${ret?' returning '+ret:''} for ${a} adults ${cab==='business'?'business class':''}`)}`;
+  const intl=!['DEL','BOM','BLR','CCU','MAA','HYD'].includes(f);
+  const mmt=`https://www.makemytrip.com/flight/search?itinerary=${f}-${t}-${dm(dep)}${ret?`_${t}-${f}-${dm(ret)}`:''}&tripType=${ret?'R':'O'}&paxType=A-${a}_C-0_I-0&intl=${intl}&cabinClass=${cab==='business'?'B':cab==='premiumeconomy'?'PE':'E'}`;
+  $('#f-links').innerHTML=link(sk,'Open on Skyscanner',1)+link(gf,'Google Flights')+link(mmt,'MakeMyTrip');
+});
+
+/* card buttons jump to booking */
+statesEl.addEventListener('click',e=>{
+  const h=e.target.closest('[data-hotel]');
+  if(h){showTab($('#t-hotels'));$('#h-dest').value=h.dataset.hotel;$('#book').scrollIntoView({block:'center'});$('#h-dest').focus();$('#p-hotels').requestSubmit();return}
+  const q=e.target.closest('[data-enq]');
+  if(q){const sel=$('#e-states');[...sel.options].forEach(o=>o.selected=o.value===STATES.find(s=>s.id===q.dataset.enq).name)}
+});
+
+/* enquiry */
+opts($('#e-country'),COUNTRIES,'India');
+$('#e-states').innerHTML=STATES.map(s=>`<option>${esc(s.name)}</option>`).join('');
+$('#e-start').value=ymd(addDays(today,45));$('#e-start').min=ymd(today);
+let enqText='';
+$('#enq').addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$('#'+id).value.trim();
+  const note=$('#e-note');
+  if(!v('e-name')||!/^\S+@\S+\.\S+$/.test(v('e-mail'))){$('#e-result').classList.remove('hidden');$('#e-text').textContent='Please add your name and a valid email so we can reply.';note.textContent='';return}
+  const states=[...$('#e-states').selectedOptions].map(o=>o.value).join(', ')||'Not sure yet, please suggest';
+  enqText=`Trip enquiry for Purvottar Trails\n\nName: ${v('e-name')}\nEmail: ${v('e-mail')}\nPhone: ${v('e-phone')||'-'}\nTravelling from: ${v('e-country')}\nStart date: ${v('e-start')||'flexible'}\nDays: ${v('e-days')}\nTravellers: ${v('e-pax')}\nStates: ${states}\nStay style: ${v('e-style')}\nBudget per person: ${v('e-budget')}\nNotes: ${v('e-msg')||'-'}`;
+  $('#e-text').textContent=enqText;
+  const wa=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}?text=${enc(enqText)}`:`https://wa.me/?text=${enc(enqText)}`;
+  $('#e-wa').href=wa;
+  note.textContent=CONFIG.email?`Or email it to ${CONFIG.email}.`:'Your enquiry is ready. Send it on WhatsApp or copy it into an email to us.';
+  $('#e-result').classList.remove('hidden');
+});
+$('#e-copy').addEventListener('click',()=>{
+  if(!enqText)return;
+  const n=$('#e-note');
+  try{navigator.clipboard.writeText(enqText).then(()=>{n.textContent='Copied. Paste it into an email or chat to us.'},()=>{n.textContent='Copy was blocked by your browser; select the text above and copy it.'})}catch(_){n.textContent='Copy was blocked by your browser; select the text above and copy it.'}
+});
+}
+</script>
+</body>
+</html>
